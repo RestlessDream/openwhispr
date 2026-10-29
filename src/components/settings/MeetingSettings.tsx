@@ -54,6 +54,21 @@ function MeetingEchoCancellationRow() {
   );
 }
 
+function MeetingMicrophoneRow() {
+  const { t } = useTranslation();
+  const meetingMicEnabled = useSettingsStore((s) => s.meetingMicEnabled);
+  const setMeetingMicEnabled = useSettingsStore((s) => s.setMeetingMicEnabled);
+
+  return (
+    <SettingsRow
+      label={t("settingsPage.transcription.meetingMic.toggle.title")}
+      description={t("settingsPage.transcription.meetingMic.toggle.description")}
+    >
+      <Toggle checked={meetingMicEnabled} onChange={setMeetingMicEnabled} />
+    </SettingsRow>
+  );
+}
+
 const noop = () => {};
 
 export function MeetingTranscriptionPanel() {
@@ -84,6 +99,7 @@ export function MeetingTranscriptionPanel() {
     setMeetingCloudTranscriptionBaseUrl,
     setMeetingCloudTranscriptionMode,
     enterpriseTranscriptionSetupMode,
+    meetingMicEnabled,
   } = useSettingsStore();
   const managed = useManagedScopeResolution(
     "transcription",
@@ -280,7 +296,8 @@ export function MeetingTranscriptionPanel() {
         effectiveTranscriptionMode === "local" &&
         renderTranscriptionPicker("local")}
       <MeetingSpeakerDetectionRow />
-      <MeetingEchoCancellationRow />
+      <MeetingMicrophoneRow />
+      {meetingMicEnabled && <MeetingEchoCancellationRow />}
     </div>
   );
 }

@@ -2357,6 +2357,12 @@
           "description": "Cancela o áudio da reunião que vaza para o seu microfone. Deixe isto desativado ao usar fones de ouvido ou auriculares — não há eco para cancelar e pode suprimir totalmente a sua voz."
         }
       },
+      "meetingMic": {
+        "toggle": {
+          "title": "Gravar meu microfone em reuniões",
+          "description": "Desativado, só o áudio da reunião neste computador é gravado, então ditados e o que você diz no mudo ficam fora da transcrição. Sua própria voz também não é transcrita."
+        }
+      },
       "vad": {
         "title": "Detecção de atividade de voz",
         "description": "Configure como o Silero VAD detecta e segmenta a fala na transcrição local do Whisper",

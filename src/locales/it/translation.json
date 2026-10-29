@@ -2378,6 +2378,12 @@
           "description": "Cancella l'audio della riunione che si infiltra nel microfono. Lascia questa opzione disattivata quando usi cuffie o auricolari: non c'è alcun eco da cancellare e potrebbe sopprimere completamente la tua voce."
         }
       },
+      "meetingMic": {
+        "toggle": {
+          "title": "Registra il mio microfono nelle riunioni",
+          "description": "Se disattivato, viene registrato solo l'audio della riunione su questo computer, quindi le dettature e ciò che dici col microfono disattivato restano fuori dalla trascrizione. Anche la tua voce non viene trascritta."
+        }
+      },
       "vad": {
         "title": "Rilevamento attività vocale",
         "description": "Configura come Silero VAD rileva e segmenta il parlato per la trascrizione locale Whisper",

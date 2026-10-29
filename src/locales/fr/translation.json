@@ -3139,6 +3139,12 @@
           "description": "Annule l'audio de la réunion qui s'infiltre dans votre microphone. Laissez cette option désactivée lorsque vous utilisez un casque ou des écouteurs — il n'y a aucun écho à annuler et cela peut supprimer entièrement votre voix."
         }
       },
+      "meetingMic": {
+        "toggle": {
+          "title": "Enregistrer mon micro pendant les réunions",
+          "description": "Désactivé, seul le son de la réunion sur cet ordinateur est enregistré : les dictées et ce que vous dites micro coupé restent hors de la transcription. Votre propre voix n'est pas transcrite non plus."
+        }
+      },
       "vad": {
         "title": "Détection d'activité vocale",
         "description": "Configurez la manière dont Silero VAD détecte et segmente la parole pour la transcription locale Whisper",

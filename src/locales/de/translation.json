@@ -3133,6 +3133,12 @@
           "description": "Unterdrückt Meeting-Audio, das in Ihr Mikrofon gelangt. Lassen Sie dies bei Verwendung von Kopfhörern oder Ohrhörern deaktiviert – es gibt kein Echo zu unterdrücken und es kann Ihre Stimme vollständig unterdrücken."
         }
       },
+      "meetingMic": {
+        "toggle": {
+          "title": "Mein Mikrofon in Meetings aufnehmen",
+          "description": "Aus: Nur der Meeting-Ton dieses Computers wird aufgenommen, sodass Diktate und alles, was Sie stummgeschaltet sagen, nicht im Transkript landen. Ihre eigene Stimme wird dann ebenfalls nicht transkribiert."
+        }
+      },
       "vad": {
         "title": "Sprachaktivitätserkennung",
         "description": "Konfiguriere, wie Silero VAD Sprache für die lokale Whisper-Transkription erkennt und segmentiert",

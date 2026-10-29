@@ -1464,9 +1464,10 @@ export async function startRecording(args: StartRecordingArgs): Promise<StartRec
       const pendingSystemChunks: { chunk: ArrayBuffer; capturedAt: number }[] = [];
       let socketReady = false;
 
+      const micEnabled = getSettings().meetingMicEnabled;
       const micCapturePromise = getMeetingMicConstraints()
         .then(async (constraints) => {
-          if (!beginCapture()) return null;
+          if (!micEnabled || !beginCapture()) return null;
           try {
             return await navigator.mediaDevices.getUserMedia(constraints);
           } catch (err) {
@@ -1602,7 +1603,7 @@ export async function startRecording(args: StartRecordingArgs): Promise<StartRec
           noteId: args.noteId ?? null,
           sessionId,
           autoEndEligible: args.autoEndEligible,
-          aecEnabled: getSettings().meetingAecEnabled,
+          aecEnabled: micEnabled && getSettings().meetingAecEnabled,
           speakerIndexBase: sessionSpeakerIndexBase,
           startSource: args.startSource,
         });
@@ -1679,7 +1680,7 @@ export async function startRecording(args: StartRecordingArgs): Promise<StartRec
       }
       const systemCaptureError = systemAudioHandledInMain ? null : systemCaptureResult.error;
 
-      if (!micResult && (systemAudioHandledInMain || systemCaptureResult.stream)) {
+      if (micEnabled && !micResult && (systemAudioHandledInMain || systemCaptureResult.stream)) {
         reportMeetingError("Microphone capture failed. Continuing with system audio only.");
       }
 

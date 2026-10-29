@@ -3133,6 +3133,12 @@
           "description": "Cancel meeting audio that leaks into your microphone. Leave this off when using headphones or earphones — there is no echo to cancel and it can suppress your voice entirely."
         }
       },
+      "meetingMic": {
+        "toggle": {
+          "title": "Record my microphone in meetings",
+          "description": "Off records only the meeting audio from this computer, so dictation and anything you say while muted stay out of the transcript. Your own voice is not transcribed either."
+        }
+      },
       "vad": {
         "title": "Voice Activity Detection",
         "description": "Configure how Silero VAD detects and segments speech for local Whisper transcription",
